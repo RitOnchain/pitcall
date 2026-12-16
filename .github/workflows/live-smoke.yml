@@ -1,0 +1,43 @@
+# Checks the one thing the offline tests cannot: that the live price feed
+# still answers in the shape Pitcall expects. Run it by hand from the Actions
+# tab, or let it run weekly. It never blocks a pull request.
+name: Live price feed check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  binance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Bars and a quote from the public endpoint
+        run: |
+          python - <<'PY'
+          import asyncio
+          from pitcall.market.binance import BinanceFeed
+
+          async def main():
+              feed = BinanceFeed()
+              quote = await feed.quote("BTC/USDT")
+              bars = await feed.bars("BTC/USDT", "1h", 1500)
+              assert quote.price > 0 and len(bars) == 1500, (quote, len(bars))
+              assert all(b.t - a.t == 3600 for a, b in zip(bars, bars[1:])), "bars are not contiguous"
+              assert bars[-1].t + 3600 <= feed.now(), "the forming bar was returned"
+              print("ok", quote.price, bars[-1])
+
+          asyncio.run(main())
+          PY
+      - run: pitcall --feed binance doctor

@@ -1,0 +1,46 @@
+# Pitcall risk limits.
+#
+# These are enforced in code before every order. The model cannot change
+# them, talk its way past them or see this file's path. You can: edit the
+# numbers, save, and they apply to the next order. Unknown or invalid
+# settings stop all new trades until fixed (fail closed).
+#
+# The values below are examples, not advice. Set your own.
+
+# --- the paper account ---
+starting_equity: 10000        # paper money, USD. Applies when the account is created or reset.
+fee_bps: 10                   # fee per fill, in basis points of the notional (10 = 0.10%)
+slippage_bps: 5               # every market fill is moved against you by this much
+
+# --- per trade ---
+risk_per_trade_pct: 0.5       # used when you do not say a risk: "buy bitcoin"
+max_risk_per_trade_pct: 1.0   # a trade risking more than this share of equity is refused
+default_stop_atr: 2.0         # used when you do not say a stop: this many ATR from entry
+default_target_r: 2.0         # the reference target shown in the brief, in R (multiples of the risk)
+min_stop_distance_pct: 0.1    # a stop closer than this is refused as a mistake
+max_stop_distance_pct: 20     # a stop farther than this is refused as a mistake
+
+# --- the whole account ---
+max_position_pct: 40          # one position's notional as a share of equity
+max_gross_exposure_pct: 100   # longs plus shorts as a share of equity (100 = no leverage)
+max_net_exposure_pct: 100     # longs minus shorts as a share of equity
+max_open_positions: 5
+max_open_risk_pct: 3.0        # what you lose if every stop is hit, as a share of equity
+
+# --- the loss ladder ---
+daily_loss_limit_pct: 2.0     # down this much today: no new entries until tomorrow (UTC)
+weekly_loss_limit_pct: 5.0    # down this much this week: every new trade is sized at half
+hard_drawdown_pct: 15.0       # down this much from the peak: kill switch. Everything is closed
+                              # and nothing trades again until you say "resume".
+
+# --- sanity checks ---
+stale_data_seconds: 30        # refuse to open a trade on a price older than this
+duplicate_window_seconds: 10  # the same order twice within this time asks before running
+
+# --- when Pitcall asks before acting ---
+confirm_above_position_pct: 25  # when you give the size yourself, orders bigger than this ask first
+confirm_when_warnings: 2        # ask first when the co-pilot raises this many warnings
+
+# --- what may be traded ---
+allowed_symbols: []           # empty: anything the price feed carries. Example: [BTC/USDT, ETH/USDT]
+restricted_symbols: []        # never traded, whatever is asked

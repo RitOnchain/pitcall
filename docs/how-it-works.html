@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- Source of assets/pitcall-how-it-works.png. Render it with scripts/render_docs.py. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How Pitcall works</title>
+<style>
+:root { --text: #1c1c1e; --text-2: #6b7280; --text-3: #9aa1ad; --line: #e6e8ec; --panel: #f4f5f7; --accent: #3a5bff; --accent-soft: #eaeeff; --up: #12996b; --down: #e0453f; --warn: #c27a00; }
+* { box-sizing: border-box; }
+body { margin: 0; width: 1600px; height: 740px; padding: 56px 64px; background: linear-gradient(#fbfcff, #f3f5fb); color: var(--text); font: 400 19px/1.4 "Inter", -apple-system, sans-serif; }
+h1 { margin: 0; font-size: 54px; font-weight: 600; letter-spacing: -0.03em; }
+.lead { margin: 8px 0 44px; font-size: 22px; color: var(--text-2); }
+.flow { display: grid; grid-template-columns: 1fr 34px 1.25fr 34px 1.1fr 34px 1fr 34px 1fr; align-items: stretch; }
+.box { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 20px; box-shadow: 0 8px 24px rgba(20, 30, 60, 0.06); }
+.box h2 { margin: 12px 0 4px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.box p { margin: 0; color: var(--text-2); font-size: 17px; }
+.icon { width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+.icon svg { width: 22px; height: 22px; }
+.arrow { display: grid; place-items: center; color: var(--accent); }
+.arrow svg { width: 26px; height: 26px; }
+.code { margin-top: 12px; background: #16181d; color: #e8eaf0; border-radius: 10px; padding: 10px 12px; font: 500 14.5px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.code i { color: #7f8796; font-style: normal; }
+.rows { margin: 12px 0 0; padding: 0; list-style: none; font-size: 15.5px; color: var(--text); }
+.rows li { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
+.rows b { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; }
+.rows .ok b { background: var(--up); } .rows .ask b { background: #e9a23b; } .rows .no b { background: var(--down); }
+.loop { position: relative; margin: 26px 8px 0; height: 54px; border: 2px dotted #b9c4ff; border-top: 0; border-radius: 0 0 22px 22px; }
+.loop span { position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); background: #f4f6fc; padding: 0 16px; color: var(--text-2); font-size: 17px; white-space: nowrap; }
+.loop::before { content: ""; position: absolute; left: -8px; top: -4px; border: 7px solid transparent; border-bottom-color: #9daaff; border-top: 0; }
+.charge { margin-top: 36px; display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; }
+.charge i { width: 14px; height: 14px; border-radius: 3px; background: var(--down); flex: none; }
+.charge strong { font-weight: 600; font-size: 20px; }
+.charge span { color: var(--text-2); font-size: 18px; }
+</style>
+</head>
+<body>
+<h1>How it works</h1>
+<p class="lead">You speak. Every order becomes one command line, and nothing fills before the checks.</p>
+
+<div class="flow">
+  <div class="box">
+    <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div>
+    <h2>Your voice</h2>
+    <p>Hold Space and talk, or type. Words appear as you speak.</p>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+
+  <div class="box">
+    <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7l4 4-4 4M12 16h7"/></svg></div>
+    <h2>One command per line</h2>
+    <p>Plain orders need no model. A model, if you add one, only writes lines.</p>
+    <div class="code">buy BTC risk 0.5%<br><i>close ETH 50%</i></div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+
+  <div class="box">
+    <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 3 7-9"/></svg></div>
+    <h2>Co-pilot</h2>
+    <p>Speaks first, in code, not from a model:</p>
+    <ul class="rows">
+      <li><b></b>size and stop from your risk</li>
+      <li><b></b>the setup, named</li>
+      <li><b></b>how it went before</li>
+      <li><b></b>the case against</li>
+    </ul>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+
+  <div class="box">
+    <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.500-7-10V6z"/></svg></div>
+    <h2>Risk gate</h2>
+    <p>Your limits, from a file. About 20 checks.</p>
+    <ul class="rows">
+      <li class="ok"><b></b>Allowed</li>
+      <li class="ask"><b></b>Ask first</li>
+      <li class="no"><b></b>Refused</li>
+    </ul>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+
+  <div class="box">
+    <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 10h16M8 15h3"/></svg></div>
+    <h2>Account</h2>
+    <p>Fills, stops, targets, profit in R, and a journal of every decision.</p>
+  </div>
+</div>
+
+<div class="loop"><span>Every price tick goes back in: stops fill, and the co-pilot speaks up on its own</span></div>
+
+<div class="charge"><i></i><strong>You stay in charge.</strong><span>Say “stop everything” or press Esc twice and it all closes. An order a model writes always waits for your “confirm”.</span></div>
+</body>
+</html>

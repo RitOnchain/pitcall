@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitcall</title>
+<meta name="pitcall-token" content="{{TOKEN}}">
+<link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="/" aria-label="Pitcall">
+    <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 4v16"/><path d="M11 8a4 4 0 0 1 0 8"/><path d="M11 4a8 8 0 0 1 0 16"/></svg>
+    <span>Pitcall</span>
+  </a>
+  <p class="status"><span id="status-dot" class="dot"></span><span id="status-text">Connecting</span></p>
+  <dl class="stats">
+    <div><dt>Equity</dt><dd id="acct-equity">$0</dd></div>
+    <div><dt>Today</dt><dd id="acct-day">0.00%</dd></div>
+    <div><dt>Open risk</dt><dd id="acct-risk">0%</dd></div>
+  </dl>
+  <button id="kill" class="stop" type="button" title="Close every position and halt trading. Pressing Esc twice does the same."><i aria-hidden="true"></i>Stop everything</button>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<main>
+  <section class="market" aria-label="Market">
+    <div class="market-head">
+      <div id="coins" class="segmented" role="tablist" aria-label="Coin on the chart"></div>
+      <p class="quote"><span id="q-price" class="quote-price">0</span><span id="q-note" class="quote-note"></span></p>
+    </div>
+    <div class="chart-wrap"><canvas id="chart" aria-label="Price chart with your entry, stop and target"></canvas></div>
+    <section class="positions" aria-label="Open positions">
+      <h2>Positions</h2>
+      <div id="positions"></div>
+    </section>
+  </section>
+
+  <aside class="side" aria-label="Talk to Pitcall">
+    <form id="ask" class="ask" autocomplete="off">
+      <button id="talk" class="mic" type="button" aria-pressed="false" aria-label="Hold to talk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+      </button>
+      <label class="sr-only" for="type">Say or type a trade</label>
+      <input id="type" type="text" placeholder="Say or type a trade" maxlength="300" spellcheck="false">
+      <kbd id="hint" class="key">Space</kbd>
+    </form>
+    <p id="voice-note" class="hint"></p>
+
+    <section class="now" aria-live="polite">
+      <h2>Now</h2>
+      <div id="now"></div>
+    </section>
+
+    <section class="earlier">
+      <h2>Earlier</h2>
+      <ol id="earlier"></ol>
+    </section>
+
+    <footer class="side-foot">
+      <label class="switch"><input id="speak" type="checkbox" checked><span>Speak replies</span></label>
+      <button id="demo" type="button" class="link">Play the demo</button>
+    </footer>
+  </aside>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
